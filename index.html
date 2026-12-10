@@ -19,7 +19,8 @@
   html, body { background:var(--bg); color:var(--ink); font-family:Georgia, "Times New Roman", serif; }
   main { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center;
          justify-content:center; gap:30px; padding:20px 16px 44px; }
-  .stage { position:relative; width:min(calc(100vw - 32px), calc(90vh * 9 / 16)); aspect-ratio:9 / 16;
+  .reel { display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .stage { position:relative; width:min(calc(100vw - 32px), calc((100vh - 110px) * 9 / 16)); aspect-ratio:9 / 16;
            border-radius:18px; overflow:hidden; background:#000;
            box-shadow:0 0 90px rgba(255,76,190,.18), 0 0 150px rgba(72,214,255,.12); }
   video { display:block; width:100%; height:100%; object-fit:contain; }
@@ -30,6 +31,12 @@
   .play svg { transition:transform .25s ease; }
   .play:hover svg { transform:scale(1.07); }
   .play:focus-visible { outline:2px solid var(--cyan); outline-offset:-4px; }
+  .download { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 24px; border-radius:999px;
+              border:1px solid rgba(217,222,250,.35); text-decoration:none; font-style:italic; font-size:17px;
+              transition:background .2s ease, border-color .2s ease; }
+  .download:hover { background:rgba(255,255,255,.08); border-color:var(--ink); }
+  .download:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+  .download span { opacity:.55; font-size:14px; }
   .math { text-align:center; font-style:italic; font-size:clamp(15px, 3.8vw, 19px); line-height:2; }
   .math sup { font-size:.65em; line-height:0; }
   .pink { color:var(--pink); }
@@ -41,6 +48,7 @@
 </head>
 <body>
 <main>
+  <div class="reel">
   <div class="stage">
     <video id="reel" src="nobody-notices.mp4" poster="poster.jpg" playsinline loop preload="metadata"></video>
     <button class="play" id="play" type="button" aria-label="Play the video with sound">
@@ -50,6 +58,13 @@
       </svg>
       <span>play with sound</span>
     </button>
+  </div>
+
+  <a class="download" href="nobody-notices.mp4" download="nobody-notices.mp4">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+    download video <span>23 MB</span>
+  </a>
   </div>
 
   <section class="math" aria-label="The two equations">
