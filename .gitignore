@@ -1,0 +1,12 @@
+# publish only what is listed here
+*
+!.gitignore
+!.nojekyll
+!README.md
+!requirements.txt
+!index.html
+!poster.jpg
+!nobody-notices.mp4
+!src/
+!src/reel.py
+!src/audio.py

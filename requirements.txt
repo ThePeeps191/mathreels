@@ -1,0 +1,5 @@
+skia-python
+numpy
+scipy
+librosa
+matplotlib

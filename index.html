@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nobody notices the last time</title>
+<meta name="description" content="Two halves of the heart equation draw together, then drift apart. A 26 second math reel.">
+<meta property="og:title" content="nobody notices the last time">
+<meta property="og:description" content="it never breaks all at once. ε just grows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thepeeps191.github.io/mathreels/">
+<meta property="og:image" content="https://thepeeps191.github.io/mathreels/poster.jpg">
+<meta property="og:video" content="https://thepeeps191.github.io/mathreels/nobody-notices.mp4">
+<meta property="og:video:type" content="video/mp4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28C4 18 2 12 6 8c4-4 8-2 10 2 2-4 6-6 10-2 4 4 2 10-10 20z' fill='%23ff4cbe'/></svg>">
+<style>
+  :root { --bg:#04050d; --ink:#d9defa; --pink:#ff4cbe; --cyan:#48d6ff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:Georgia, "Times New Roman", serif; }
+  main { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center;
+         justify-content:center; gap:30px; padding:20px 16px 44px; }
+  .stage { position:relative; width:min(calc(100vw - 32px), calc(90vh * 9 / 16)); aspect-ratio:9 / 16;
+           border-radius:18px; overflow:hidden; background:#000;
+           box-shadow:0 0 90px rgba(255,76,190,.18), 0 0 150px rgba(72,214,255,.12); }
+  video { display:block; width:100%; height:100%; object-fit:contain; }
+  .play { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+          gap:14px; padding-bottom:12%; border:0; cursor:pointer; color:#fff;
+          font:italic 18px Georgia, serif; background:linear-gradient(transparent 55%, rgba(4,5,13,.8)); }
+  .play[hidden] { display:none; }
+  .play svg { transition:transform .25s ease; }
+  .play:hover svg { transform:scale(1.07); }
+  .play:focus-visible { outline:2px solid var(--cyan); outline-offset:-4px; }
+  .math { text-align:center; font-style:italic; font-size:clamp(15px, 3.8vw, 19px); line-height:2; }
+  .math sup { font-size:.65em; line-height:0; }
+  .pink { color:var(--pink); }
+  .cyan { color:var(--cyan); }
+  .where { opacity:.6; font-size:.82em; }
+  footer { font-size:14px; opacity:.55; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <video id="reel" src="nobody-notices.mp4" poster="poster.jpg" playsinline loop preload="metadata"></video>
+    <button class="play" id="play" type="button" aria-label="Play the video with sound">
+      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="2"/>
+        <path d="M26 20l20 12-20 12z" fill="#fff"/>
+      </svg>
+      <span>play with sound</span>
+    </button>
+  </div>
+
+  <section class="math" aria-label="The two equations">
+    <p class="pink">y = |u|<sup>2/3</sup> + √(1 − u²) + ε</p>
+    <p class="cyan">y = |u|<sup>2/3</sup> − √(1 − u²) − ε</p>
+    <p class="where">u = x − 2·round(x/2) &nbsp;·&nbsp; ε = max(0, x − 1) / 18</p>
+  </section>
+
+  <footer><a href="https://github.com/ThePeeps191/mathreels">source code</a></footer>
+</main>
+<script>
+  const video = document.getElementById('reel');
+  const button = document.getElementById('play');
+  const started = () => { button.hidden = true; video.controls = true; };
+  button.addEventListener('click', () => { started(); video.play(); });
+  video.addEventListener('play', started);
+</script>
+</body>
+</html>
